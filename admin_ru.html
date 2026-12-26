@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Studio YarnTale — Школа математики</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Школа математики, интерактивная математическая площадка: калькулятор, графопостроитель, инструменты геометрии.">
+<meta name="author" content="OliSoft">
+<link rel="stylesheet" href="math.css">
+<link rel="icon" type="image/png" href="images/ytmath_icon.png">
+<style>
+/* ===== general layout ===== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    padding: 16px;
+    background-color: #f9fdfd;
+    font-family: "Comic Sans MS", cursive, sans-serif;
+}
+
+.header-wrapper {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.title {
+    color: #78AFAC;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+h2 {
+    color: #78AFAC;
+    font-size: 16px;
+    margin: 14px 0 6px;
+}
+
+.main-wrapper {
+    max-width: 1120px;
+    width: 100%;
+    margin: 14px auto;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #78AFAC;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(120, 175, 172, 0.15);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    align-items: start;
+}
+
+.link-group {
+    background: #f4fbfa;
+    border: 1px solid #d4ecea;
+    border-radius: 18px;
+    padding: 14px 12px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.group-title {
+    font-size: 17px;
+    font-weight: bold;
+    color: #338877;
+    margin: 12px 0 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed #b9deda;
+    text-align: center;
+}
+
+.link-group > .group-title:first-child {
+    margin-top: 0;
+}
+
+.group-subtitle {
+    font-size: 13px;
+    font-weight: bold;
+    color: #6da8a4;
+    margin: 12px 0 4px;
+    text-align: center;
+}
+
+.link-button {
+    display: block;
+    margin: 2px 0;
+    padding: 4px 6px;
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #c7dede;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 13px;
+    color: #337777;
+    transition: all 0.18s ease;
+    text-align: left;
+    word-break: break-word;
+}
+
+.link-button:hover {
+    background: #e6f3f2;
+    border-color: #6da8a4;
+    transform: translateY(-1px);
+    color: #006633;
+}
+
+.link-button.local-link {
+    border-style: dashed;
+    background: #fbfefe;
+}
+
+/* Social icons strip */
+.social-links {
+    margin-top: 8px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.olisoft-footer {
+    margin: 10px 0 18px;
+    text-align: center;
+    font-size: 12px;
+    color: #78AFAC;
+}
+
+/* ===== Responsive: tablets 2 columns, mobiles 1 column ===== */
+@media (max-width: 960px) {
+    .main-wrapper {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    body {
+        padding: 10px;
+    }
+    .main-wrapper {
+        grid-template-columns: 1fr;
+        padding: 12px;
+        gap: 14px;
+        border-radius: 18px;
+    }
+    .link-group {
+        padding: 12px 10px;
+    }
+    .link-button {
+        font-size: 14px;
+        padding: 8px 12px;
+        text-align: center;
+    }
+    .group-title {
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+<body>
+<div class="header-wrapper">
+
+<!-- ===== Lang buttons ===== -->
+<div class="lang-switch">
+<a class="lang-btn" href="index.html">EN</a>
+<a class="lang-btn" href="admin_ru.html">RU</a>
+<a class="lang-btn" href="admin_de.html">DE</a>
+</div>
+<!-- ===== HEADER ===== -->
+<div class="main-title">
+<a href="https://studioyarntale.github.io/math1/ind.html" target="_blank"><img src="images/ytmath_logo.png" alt="Логотип YarnTale"></a>
+Studio YarnTale — Школа математики 🎓
+</div>
+</div>
+
+<!-- ===== NAV MENU RU ===== -->
+<div class="link-grouph">
+<a class="link-buttonh" href="https://studioyarntale.github.io/math/index.html" target="_blank">🏡 Мир YarnTale</a>
+<a class="link-buttonh" href="https://studioyarntale.github.io/math/home/insight_en.html" target="_blank">🎓 Взгляд на математику</a>
+<a class="link-buttonh" href="https://studioyarntale.github.io/math/home/playground_en.html" target="_blank">🧮 Мат. площадка</a>
+<a class="link-buttonh" href="https://studioyarntale.github.io/math/home/mathmap_en.html" target="_blank">📚 Карта математики</a>
+<a class="link-buttonh" href="https://studioyarntale.github.io/math/home/about_en.html" target="_blank">🗝️ Обо мне</a>
+<a class="link-buttonh" href="https://studioyarntale.github.io/math/home/contact_en.html" target="_blank">✉️ Контакты</a>
+</div>
+
+<div class="main-wrapper">
+
+<!-- COLUMN 1: МАТ. ШКОЛА, ИНСТРУМЕНТЫ, МАТ. ИСТОРИИ -->
+<div class="link-group">
+<div class="group-title">🎓 Мат. школа</div>
+<a class="link-button" href="https://studioyarntale.github.io/math/home/index.html" target="_blank">Главная</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/home/main_en.html" target="_blank">Главная YarnTale</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/storytime/people_en.html" target="_blank">Карта YarnTale</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/home/about_en.html" target="_blank">Обо мне и YarnTale</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/home/insight_en.html" target="_blank">Взгляд на математику</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/home/playground_en.html" target="_blank">Мат. площадка</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/home/child_en.html" target="_blank">Только для детей</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/home/mathmap_en.html" target="_blank">Математическая карта</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/home/dictionary.html" target="_blank">Математический словарь</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/tools/cards/formulae.html" target="_blank">Формулы</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/home/contact_en.html" target="_blank">Контакты</a>
+
+<div class="group-title">🛠️ Инструменты</div>
+<a class="link-button" href="https://studioyarntale.github.io/math/home/tools.html" target="_blank">📐 Мат. инструменты</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/tools/abacus.html" target="_blank">🧮 Счёты</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/tools/kidscalc.html" target="_blank">🧸 Детский калькулятор</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/tools/calculator.html" target="_blank">➕ Научный калькулятор</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/tools/graph.html" target="_blank">📊 Графопостроитель</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/tools/scales.html" target="_blank">🍎 Фруктовые весы</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/tools/equation.html" target="_blank">⚖️ Весы уравнений</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/tools/function.html" target="_blank">📈 Функция</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/tools/analytic.html" target="_blank">🧠 Анализ функции</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/tools/canvas.html" target="_blank">🎨 Холст</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/tools/math_micro.html" target="_blank">🔬 Мат. микроскоп</a>
+
+<div class="group-title">📖 Мат. истории</div>
+<a class="link-button" href="https://studioyarntale.github.io/math/storytime/index.html" target="_blank">Математическая история</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/storytime/people_en.html" target="_blank">Мир YarnTale</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/storytime/math_en.html" target="_blank">О математике</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/storytime/01_en.html" target="_blank">Ноль 🌹 Единица</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/storytime/whole_en.html" target="_blank">Королевство чисел</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/storytime/fraction_en.html" target="_blank">Спор дробей</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/storytime/number_ru.html" target="_blank">Что такое число?</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/storytime/pi_ru.html" target="_blank">Другие числа</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/storytime/write_ru.html" target="_blank">История чисел</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/storytime/count1_ru.html" target="_blank">Законы чисел</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/storytime/applelaw_ru.html" target="_blank">Яблочный закон</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/storytime/division_ru.html" target="_blank">Деление</a>
+</div>
+
+<!-- COLUMN 2: МАТЕМАТИКА И ГЕОМЕТРИЯ -->
+<div class="link-group">
+<div class="group-title">🧮 Математика</div>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/yt_multiply.html" target="_blank">Умножение</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/yt_pythagoras_tbl.html" target="_blank">Таблица Пифагора</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/yt_column_plus.html" target="_blank">Сложение в столбик</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/yt_column_plus_minus.html" target="_blank">Сложение и вычитание в столбик</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/yt_column_multiply.html" target="_blank">Умножение в столбик</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/yt_column_divide_ru.html" target="_blank">Деление в столбик</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/yt_numberline.html" target="_blank">Числовая прямая (+ / −)</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/yt_pie36.html" target="_blank">Дроби-пирог</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/yt_square100.html" target="_blank">Проценты (сетка 100)</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/yt_kitten_exponent.html" target="_blank">Степени (Котёнок)</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/yt_squares_cubes.html" target="_blank">Квадраты и кубы</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/ye_vector.html" target="_blank">Векторы</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/round_number.html" target="_blank">Округление на числовой прямой</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/power_log.html" target="_blank">Степени и логарифмы</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/probability.html" target="_blank">Лаборатория вероятностей</a>
+
+<div class="group-title">📐 Геометрия</div>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/yt_unit_circle.html" target="_blank">Единичная окружность</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/geo_circle.html" target="_blank">Круг и сектор</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/geo_ellipse.html" target="_blank">Эллипс</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/geo_angle.html" target="_blank">Углы и транспортир</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/geo_triangle.html" target="_blank">Треугольник</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/geo_right_triangle.html" target="_blank">Прямоугольный треугольник</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/geo_circumscribed_triangle.html" target="_blank">Описанный треугольник</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/geo_inscribed_triangle.html" target="_blank">Вписанный треугольник</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/geo_square.html" target="_blank">Квадрат</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/geo_rectangle.html" target="_blank">Прямоугольник</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/geo_parallelogram.html" target="_blank">Параллелограмм</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/geo_rhombus.html" target="_blank">Ромб</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/geo_trapezoid.html" target="_blank">Трапеция</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/geo_quadrilateral.html" target="_blank">Четырёхугольник</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/geo_cyclic_quadrilateral.html" target="_blank">Вписанный четырёхугольник</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/geo_tangential_quadrilateral.html" target="_blank">Описанный четырёхугольник</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/geo_n_gon_pi.html" target="_blank">Правильный n-угольник и π</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/geo_motion.html" target="_blank">Симметрия, поворот и гомотетия</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/geo_pythagoras_pants.html" target="_blank">Теорема Пифагора</a>
+</div>
+
+<!-- COLUMN 3: ИГРЫ И ВИКТОРИНЫ, КАРТОЧКИ И ФОРМУЛЫ, МИР YARNTALE -->
+<div class="link-group">
+<div class="group-title">🎮 Игры и викторины</div>
+<a class="link-button" href="https://studioyarntale.github.io/math/home/quizes.html" target="_blank">Игры и викторины</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/yt_crossword.html" target="_blank">Математический кроссворд</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/yt_connect_pairs_polar.html" target="_blank">Соедини пары (полярные)</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/yt_connect_7pairs.html" target="_blank">Соедини пары</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/yt_arrow.html" target="_blank">Головоломка со стрелками</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/yt_15puzzle.html" target="_blank">Пятнашки (15)</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/yt_xoxo.html" target="_blank">Крестики-нолики</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/yt_hanoi.html" target="_blank">Ханойская башня</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/fox_rabbit/fox_rabbit_en.html" target="_blank">Волк, коза и капуста</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/maze/maze.html" target="_blank">Лабиринт кубиков</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/yt_sudoku6x9.html" target="_blank">Судоку 6×9</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/yt_sudoku9x9.html" target="_blank">Судоку 9×9</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/jigsaw.html" target="_blank">Пазл</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/block_puzzle.html" target="_blank">Блочный пазл</a>
+
+<div class="group-title">🔍 Карточки и формулы</div>
+<a class="link-button" href="https://studioyarntale.github.io/math/home/cards.html" target="_blank">Математические карточки</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/cards/formulae.html" target="_blank">Формулы</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/cards/card1_equasion.html" target="_blank">Уравнение</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/cards/card2_inequality.html" target="_blank">Неравенство</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/cards/card51_trig_unitcircle.html" target="_blank">Единичная окружность — определения (sin/cos)</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/cards/card52_trig_values.html" target="_blank">Значения тригонометрических функций</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/cards/card53_trig_reductionF.html" target="_blank">Формулы приведения</a>
+
+<div class="group-title">🏡 Мир YarnTale</div>
+<a class="link-button" href="https://StudioYarnTale.github.io/yt/" target="_blank">YarnTale</a>
+<a class="link-button" href="https://studioyarntale.github.io/yt/gallery_en.html" target="_blank">Персонажи</a>
+<a class="link-button" href="https://studioyarntale.github.io/yt/tales_en.html" target="_blank">Сказки</a>
+<a class="link-button" href="https://studioyarntale.github.io/yt/peep_en.html" target="_blank">Приключения Пипа</a>
+<a class="link-button" href="https://studioyarntale.github.io/yt/ball_en.html" target="_blank">Разбитое окно</a>
+<a class="link-button" href="https://studioyarntale.github.io/yt/nut_en.html" target="_blank">Добрый ёжик</a>
+<a class="link-button" href="https://studioyarntale.github.io/yt/phil_en.html" target="_blank">Дорога домой</a>
+<a class="link-button" href="https://studioyarntale.github.io/yt/guest_en.html" target="_blank">Долгожданный гость</a>
+<a class="link-button" href="https://studioyarntale.github.io/yt/web_en.html" target="_blank">Сказка паутинки</a>
+<a class="link-button" href="https://studioyarntale.github.io/yt/visitor_en.html" target="_blank">Гость вне времени</a>
+<a class="link-button" href="https://studioyarntale.github.io/yt/task_en.html" target="_blank">Первое задание</a>
+<a class="link-button" href="https://studioyarntale.github.io/yt/crime_en.html" target="_blank">Детективная история</a>
+<a class="link-button" href="https://studioyarntale.github.io/yt/crow_en.html" target="_blank">Судьбоносное открытие</a>
+<a class="link-button" href="https://studioyarntale.github.io/yt/trip_ru.html" target="_blank">Путешествие во времени</a>
+</div>
+
+<!-- COLUMN 4: НАУКА, ВЯЗАНИЕ, ОСНОВНЫЕ САЙТЫ, АДМИН-ИНСТРУМЕНТЫ -->
+<div class="link-group">
+<div class="group-title">🧪 Наука</div>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/yt_periodic_en.html" target="_blank">Периодическая таблица (EN)</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/game/yt_periodic_ru.html" target="_blank">Периодическая таблица (RU)</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/quiz/match.html" target="_blank">🧩 Викторина на совпадения</a>
+<a class="link-button" href="https://studioyarntale.github.io/math/quiz/quiz.html" target="_blank">❓ Викторина</a>
+
+<div class="group-title">🧶 Школа вязания YT</div>
+<a class="link-button" href="https://studioyarntale.github.io/crochet/" target="_blank">Вязание крючком</a>
+<a class="link-button" href="https://studioyarntale.github.io/yt/school_en.html" target="_blank">Школа вязания</a>
+<a class="link-button" href="https://studioyarntale.github.io/yt/mk_en.html" target="_blank">Мастер-класс</a>
+<a class="link-button" href="https://studioyarntale.github.io/crochet/symbols_en.html" target="_blank">Схемы и символы вязания</a>
+<a class="link-button" href="https://studioyarntale.github.io/crochet/terms.html" target="_blank">Многоязычные термины</a>
+<a class="link-button" href="https://studioyarntale.github.io/crochet/glossary_en.html" target="_blank">Словарь вязания</a>
+
+<div class="group-subtitle">🌍 Основные сайты</div>
+<a class="link-button" href="https://yarntale.wixsite.com/home" target="_blank">🧱 YarnTale Wix</a>
+<a class="link-button" href="https://yarntale.my1.ru/index.html" target="_blank">🌐 YarnTale uCoz</a>
+<a class="link-button" href="https://yarntale.my1.ru/crochet/index.html" target="_blank">🧶 Вязание uCoz</a>
+<a class="link-button" href="https://yarntale.my1.ru/math1/index.html" target="_blank">🧮 Математика uCoz</a>
+
+<div class="group-subtitle">⚙ Админ-инструменты</div>
+<a class="link-button" href="https://studioyarntale.github.io/math1/index.html" target="_blank">Ссылки</a>
+<a class="link-button" href="https://studioyarntale.github.io/math1/temp2.html" target="_blank">Шаблон</a>
+<a class="link-button" href="http://127.0.0.1:5500/math1" target="_blank">⚙️ Локальный IP</a>
+<a class="link-button" href="http://localhost:5500/math1" target="_blank">Локальный хост</a>
+<a class="link-button" href="https://studioyarntale.github.io/math1/powershell.html" target="_blank">PowerShell</a>
+<a class="link-button" href="https://github.com/dashboard" target="_blank">🐙 Панель GitHub</a>
+<a class="link-button" href="https://editor.wix.com/" target="_blank">🧱 Редактор Wix</a>
+<a class="link-button" href="https://yarntale.my1.ru/panel/?a=fm" target="_blank">📁 Файловый менеджер uCoz</a>
+<a class="link-button" href="https://yarntale.my1.ru/panel/?a=tmpl&amp;m=2&amp;t=0" target="_blank">🧾 HTML-редактор uCoz</a>
+</div>
+
+</div><!-- main-wrapper -->
+
+<!-- ===Social Links=== -->
+<div class="social-links">
+<a href="https://www.facebook.com/yarntale.math/" target="_blank"><img src="images/icons/facebook.jpg" alt="Facebook"></a>
+<a href="https://www.youtube.com/@YarnTaleStudio-v1o" target="_blank"><img src="images/icons/youtube.jpg" alt="YouTube"></a>
+<a href="https://www.instagram.com/sophieowlcrochet/" target="_blank"><img src="images/icons/instagram.jpg" alt="Instagram"></a>
+<a href="https://uk.pinterest.com/yarntale_crochet/yarntale/" target="_blank"><img src="images/icons/pinterest.jpg" alt="Pinterest"></a>
+<a href="https://vk.com/yarntalemath" target="_blank"><img src="images/icons/vk.jpg" alt="VK"></a>
+<a href="https://ok.ru/group/70000041335822" target="_blank"><img src="images/icons/ok.jpg" alt="Одноклассники"></a>
+<a href="https://www.facebook.com/yarntalemath.ru/" target="_blank"><img src="images/icons/rutube.jpg" alt="RuTube"></a>
+<a href="https://t.me/StudioYarntale" target="_blank"><img src="images/icons/telegram.jpg" alt="Telegram"></a>
+</div>
+
+<!-- ===FOOTER=== -->
+<div class="olisoft-footer">
+    2026 © OliSoft | Studio YarnTale — Школа математики — Все права защищены.
+</div>
+</body>
+</html>
